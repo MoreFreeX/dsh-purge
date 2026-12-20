@@ -1,10 +1,11 @@
-# 重新打包说明（MoreFreeX 私有仓库版）
+# 重新打包说明（MoreFreeX 仓库版）
 
 ## 来源
 
 - 原项目：YuJunZhiXue/dsh-purge（Apache-2.0，署名见 `NOTICE`）。原 GitHub 仓库当前返回 404，已不可见。
 - 本仓库内容来自本机 DSH 已安装的 `dsh-purge@1.1.84`（原 lockfile 记录：`github:YuJunZhiXue/dsh-purge` → commit `af473428ed599d398f7ec87d7188139b2dccfd7d` 的 codeload tarball）。包内已是完整可运行的 ESM JS 源码，打包时排除了 `node_modules/`，未改动任何功能逻辑。
-- 仓库权限：private。仅仓库所有者与被邀请的 collaborator 可访问。
+- 项目非原创，来自于历史原作者的某次发布，自己重新打包上传，仅为以后安装使用方便，无意侵权和掠夺任何项目成果。
+- 仓库权限：public，任何设备可直接安装，无需 GitHub 账号或凭据。
 
 ## 相对原包的改动
 
@@ -19,50 +20,41 @@
 | 三份 README 的安装/下载地址 | 指向原仓库 | 指向本仓库 |
 | 三份 README 中作者署名、原仓库出处链接 | 不动 | 不动 |
 
-> 注意：私有仓库的匿名 `api.github.com` / `codeload.github.com` 请求会返回 404。插件内的“一键检查更新”在私有仓库下没有凭据时会失败，这是预期行为；需要更新时用下面的安装命令显式重装即可。
+> 仓库已公开，`api.github.com` / `codeload.github.com` 可匿名访问，插件内“一键检查更新”可用。
 
 ## 其他设备安装
 
-前提：该设备能访问这个 private 仓库（仓库所有者，或已被加为 collaborator 并用自己的 GitHub 账号授权）。
+无需 GitHub 账号或凭据。
 
-### 方式 A：GitHub 直装（git 凭据已配置）
+### 方式 A：GitHub 直装
 
 ```powershell
-# 首次配置（任选其一）：
-# 1) 用 gh 登录：gh auth login（选 github.com + HTTPS + 浏览器/令牌）
-# 2) 或把 PAT 存进 git 凭据管理器：
-#    git credential-manager store（按提示输入 Host=github.com、Username=MoreFreeX、Password=<PAT>）
-# 3) 或只对当前进程用环境变量（见 REPACK.md 末尾）
-
 # 在 DSH profile 里安装（桌面端用 --profile desktop，Web 用 --profile web）
 dsh plugin --profile desktop add github:MoreFreeX/dsh-purge
 # 等价于在 profile 目录下执行：
 pnpm add github:MoreFreeX/dsh-purge
 ```
 
-### 方式 B：本仓库 Release 的离线 tarball
+### 方式 B：codeload tarball 地址
 
 ```powershell
-# 在有权限的设备上下载 release asset（GitHub Release 附 dsh-purge-1.1.84.tgz）
-curl.exe -L -H "Authorization: Bearer <PAT>" -o dsh-purge-1.1.84.tgz `
-  https://api.github.com/repos/MoreFreeX/dsh-purge/releases/assets/<ASSET_ID>
+dsh plugin --profile desktop add https://codeload.github.com/MoreFreeX/dsh-purge/tar.gz/refs/heads/master
+```
+
+### 方式 C：本仓库 Release 的离线 tarball
+
+```powershell
+curl.exe -L -o dsh-purge-1.1.84.tgz `
+  https://github.com/MoreFreeX/dsh-purge/releases/download/v1.1.84/dsh-purge-1.1.84.tgz
 
 # 然后本地安装
 dsh plugin --profile desktop add .\dsh-purge-1.1.84.tgz
 ```
 
-### 方式 C：带 token 的 git URL（token 不落盘到仓库）
-
-```powershell
-pnpm add "git+https://x-access-token:<PAT>@github.com/MoreFreeX/dsh-purge.git"
-```
-
-> 该写法会把 token 写进 profile 的 package.json / lockfile，只建议临时使用，用完改回 `github:MoreFreeX/dsh-purge`。
-
 ## 重新打包（本机）
 
 ```powershell
-cd C:\Users\Administrator\Documents\deepseek-harness\default-workspace\dsh-purge
+cd <本仓库目录>
 npm pack
 # 产物：dsh-purge-1.1.84.tgz
 ```

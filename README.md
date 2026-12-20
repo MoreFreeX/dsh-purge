@@ -1,4 +1,6 @@
-> **About this repository**: the original `YuJunZhiXue/dsh-purge` repository is no longer visible. This is a private repack by MoreFreeX of the locally installed v1.1.84, keeping the original author's attribution and the Apache-2.0 license. See [REPACK.md](./REPACK.md) for changes and installation commands.
+> 项目非原创，来自于历史原作者的某次发布，自己重新打包上传，仅为以后安装使用方便，无意侵权和掠夺任何项目成果~~~
+
+> **About this repository**: the original `YuJunZhiXue/dsh-purge` repository is no longer visible. This is a repack by MoreFreeX of the locally installed v1.1.84, keeping the original author's attribution and the Apache-2.0 license. See [REPACK.md](./REPACK.md) for changes and installation commands.
 
 <p align="center">
   <img src="docs/banner.svg" alt="dsh-purge" width="720">

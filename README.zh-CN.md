@@ -1,4 +1,6 @@
-> **本仓库说明**：原仓库 `YuJunZhiXue/dsh-purge` 已不可见。本仓库是 MoreFreeX 基于本机安装的 v1.1.84 重新打包的私有备份，保留原作者署名与 Apache-2.0 许可。改动清单与各设备安装命令见 [REPACK.md](./REPACK.md)。
+> 项目非原创，来自于历史原作者的某次发布，自己重新打包上传，仅为以后安装使用方便，无意侵权和掠夺任何项目成果~~~
+
+> **本仓库说明**：原仓库 `YuJunZhiXue/dsh-purge` 已不可见。本仓库是 MoreFreeX 基于本机安装的 v1.1.84 重新打包的备份，保留原作者署名与 Apache-2.0 许可。改动清单与各设备安装命令见 [REPACK.md](./REPACK.md)。
 
 <p align="center">
   <img src="docs/banner.svg" alt="dsh-purge" width="720">
